@@ -2,7 +2,7 @@ import { useId, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import Button from "../components/ui/Button";
 import FilterBar from "../components/ui/FilterBar";
-import FloatingActionButton from "../components/ui/FloatingActionButton";
+// import FloatingActionButton from "../components/ui/FloatingActionButton";
 import type { CreateGuestbookRequest } from "../types/guestbook";
 import GuestbookComposeModal from "./guestbook/components/GuestbookComposeModal";
 import GuestbookList from "./guestbook/components/GuestbookList";
@@ -15,7 +15,7 @@ export default function GuestbookPage() {
   const [selectedFilterId, setSelectedFilterId] = useState(() => getInitialGuestbookFilter(searchParams));
   const { entries, status, error, retry, addEntry } = useGuestbooks();
   const [isComposeOpen, setIsComposeOpen] = useState(false);
-  const [composeSession, setComposeSession] = useState(0);
+  const [composeSession] = useState(0);
   const [announcement, setAnnouncement] = useState("");
   const pageRef = useRef<HTMLElement>(null);
   const resultsId = useId();
@@ -58,7 +58,7 @@ export default function GuestbookPage() {
       )}
       <p role="status" className="sr-only">{announcement}</p>
 
-      <FloatingActionButton
+      {/* <FloatingActionButton
         aria-label="방명록 추가"
         aria-haspopup="dialog"
         aria-controls={composeId}
@@ -82,7 +82,7 @@ export default function GuestbookPage() {
         >
           <path d="M12 5v14M5 12h14" />
         </svg>
-      </FloatingActionButton>
+      </FloatingActionButton> */}
 
       {composeSession > 0 && (
         <GuestbookComposeModal
